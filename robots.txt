@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jnvhkdweb.netlify.app/sitemap.xml
