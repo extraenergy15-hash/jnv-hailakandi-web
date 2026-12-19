@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery | JNV Hailakandi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="jnv logo.jpg" alt="JNV Logo">
+        <div class="brand-text">
+          <h2>JNV Hailakandi</h2>
+          <span>Navodaya Vidyalaya Samiti • Est. 1997</span>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="videos.html" class="stream-btn">&#9654; JNV Stream</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-banner">
+    <h1>Campus Gallery</h1>
+    <p>Moments captured from assemblies, leadership, and campus life.</p>
+  </section>
+
+  <section class="section">
+    <div class="filter-bar">
+      <button class="filter-btn gallery-filter active" data-filter="all">All</button>
+      <button class="filter-btn gallery-filter" data-filter="campus">Campus</button>
+      <button class="filter-btn gallery-filter" data-filter="leadership">Leadership</button>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" data-cat="campus">
+        <img src="assembly.jpg" alt="Morning Assembly">
+        <div class="gallery-caption">Morning Assembly Ground</div>
+      </div>
+      <div class="gallery-item" data-cat="leadership">
+        <img src="principal jnv hkd.jpg" alt="Principal Vikram Singh Rawat">
+        <div class="gallery-caption">Principal — Vikram Singh Rawat</div>
+      </div>
+      <div class="gallery-item" data-cat="campus">
+        <img src="jnv logo.jpg" alt="School Emblem">
+        <div class="gallery-caption">Official JNV Emblem</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="lightbox" class="lightbox">
+    <button id="lightbox-close" class="lightbox-close">&times;</button>
+    <img id="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <footer>
+    <div class="footer-bottom">&copy; 2026 Jawahar Navodaya Vidyalaya, Hailakandi.</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
