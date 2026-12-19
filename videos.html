@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JNV Stream | Video Theatre — JNV Hailakandi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theatre-mode">
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="jnv logo.jpg" alt="JNV Logo">
+        <div class="brand-text">
+          <h2>JNV Stream</h2>
+          <span>Official Video Theatre</span>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="videos.html" class="active">&#9654; JNV Stream</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="theatre-hero">
+    <div class="theatre-hero-inner">
+      <span class="theatre-badge">VIEW-ONLY THEATRE MODE</span>
+      <h1>JNV Hailakandi Video Stream</h1>
+      <p>Watch Morning Assemblies, Cultural Events, Campus Tours, Sports, Exposure Visits, and Live Streams right here — clean, static, and distraction-free.</p>
+    </div>
+  </header>
+
+  <div class="stream-controls">
+    <button class="filter-btn stream-filter active" data-category="All">All Videos</button>
+    <button class="filter-btn stream-filter" data-category="Morning Assembly">Morning Assembly</button>
+    <button class="filter-btn stream-filter" data-category="Cultural Events">Cultural Events</button>
+    <button class="filter-btn stream-filter" data-category="Campus Tour">Campus Tour</button>
+    <button class="filter-btn stream-filter" data-category="Sports">Sports</button>
+    <button class="filter-btn stream-filter" data-category="Exposure Visits">Exposure Visits</button>
+    <button class="filter-btn stream-filter" data-category="Live Streams">Live Streams</button>
+  </div>
+
+  <main id="video-grid" class="video-grid"></main>
+
+  <!-- Distraction-Free In-Site Modal Player -->
+  <div id="player-modal" class="player-modal">
+    <div class="player-box">
+      <div class="player-header">
+        <h3 id="player-title">Playing Video</h3>
+        <button id="player-close" class="player-close" aria-label="Close Player">&times;</button>
+      </div>
+      <div id="player-frame-wrap" class="player-frame-wrap"></div>
+      <div class="player-footer">
+        <span id="player-desc"></span>
+        <span>Embedded via JNV Hailakandi Official Stream</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>JNV Stream</h4>
+        <p style="font-size:0.88rem;">Distraction-free archive of JNV Hailakandi events embedded from our official YouTube channel.</p>
+      </div>
+      <div>
+        <h4>Follow Official Channels</h4>
+        <div class="social-links">
+          <a href="https://www.youtube.com/@ourjnvhailakandi" target="_blank" class="social-pill">YouTube (@ourjnvhailakandi)</a>
+          <a href="#" target="_blank" class="social-pill">Instagram</a>
+          <a href="#" target="_blank" class="social-pill">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Jawahar Navodaya Vidyalaya, Hailakandi.</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="videos.js"></script>
+</body>
+</html>
