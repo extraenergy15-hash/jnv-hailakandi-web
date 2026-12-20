@@ -4,7 +4,7 @@ const SCHOOL_VIDEOS = [
     title: "Morning Assembly & Prayer Highlights",
     category: "Morning Assembly",
     description: "Discipline, pledge, thought for the day, and news reading at JNV Hailakandi.",
-    youtubeId: "", // Paste 11-char YouTube Video ID from @ourjnvhailakandi here
+    youtubeId: "yCs9XTQTet4", // Paste 11-char YouTube Video ID from @ourjnvhailakandi here
     fallbackThumb: "assembly.jpg"
   },
   {
@@ -12,7 +12,7 @@ const SCHOOL_VIDEOS = [
     title: "Annual Cultural Programme Celebration",
     category: "Cultural Events",
     description: "Music, folk dance, and stage performances by talented Navodayans.",
-    youtubeId: "",
+    youtubeId: "YiS2PcrwjL8",
     fallbackThumb: "assembly.jpg"
   },
   {
@@ -20,7 +20,7 @@ const SCHOOL_VIDEOS = [
     title: "JNV Hailakandi Full Campus Tour",
     category: "Campus Tour",
     description: "Explore our green residential campus, classrooms, hostels, and playgrounds.",
-    youtubeId: "",
+    youtubeId: "huRRxNAL_yY",
     fallbackThumb: "assembly.jpg"
   },
   {
@@ -28,7 +28,7 @@ const SCHOOL_VIDEOS = [
     title: "Inter-House Sports & Athletics Meet",
     category: "Sports",
     description: "Track events, Kho-Kho, volleyball, and team spirit across all four houses.",
-    youtubeId: "",
+    youtubeId: "dib0UTJSoh0",
     fallbackThumb: "assembly.jpg"
   },
   {
@@ -36,7 +36,7 @@ const SCHOOL_VIDEOS = [
     title: "Student Exposure Visit & Educational Tour",
     category: "Exposure Visits",
     description: "Hands-on learning outside the classroom through field and heritage visits.",
-    youtubeId: "",
+    youtubeId: "MMhGdq1wuso",
     fallbackThumb: "assembly.jpg"
   },
   {
@@ -44,7 +44,7 @@ const SCHOOL_VIDEOS = [
     title: "School Event Live Stream Replay",
     category: "Live Streams",
     description: "Watch recorded live broadcasts of special ceremonies and celebrations.",
-    youtubeId: "",
+    youtubeId: "sIiWhrwPxh4",
     fallbackThumb: "assembly.jpg"
   }
 ];
