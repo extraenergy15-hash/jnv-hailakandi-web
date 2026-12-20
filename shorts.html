@@ -353,6 +353,18 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.45);
     }
     .sound-hint.hide { display: none; }
+    .shorts-topbar {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.reel-bottom {
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+@media (max-width: 480px) {
+  .shorts-brand span { font-size: 0.95rem; }
+  .top-pill { padding: 5px 10px; font-size: 0.74rem; }
+  .reel-controls { flex-wrap: wrap; gap: 6px; }
+  .ctrl-btn { height: 32px; padding: 0 9px; font-size: 0.74rem; }
+}
   </style>
 </head>
 <body class="shorts-page">
