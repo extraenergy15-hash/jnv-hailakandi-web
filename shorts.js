@@ -58,7 +58,7 @@ const SCHOOL_SHORTS = [
   {
     id: 8,
     youtubeId: "e6Q8aYzB28Q",
-    title: "Live highlight",
+    title: "Live Highlight",
     category: "Live",
     description: "Live highlight.",
     likes: 11
@@ -74,7 +74,7 @@ const SCHOOL_SHORTS = [
   {
     id: 10,
     youtubeId: "fpe65VmLOgU",
-    title: "Live highlight",
+    title: "Live Highlight",
     category: "Live",
     description: "Live highlight.",
     likes: 5
@@ -82,15 +82,15 @@ const SCHOOL_SHORTS = [
   {
     id: 11,
     youtubeId: "5H2Ub7_dipk",
-    title: "Parents day 12 th December, 2026 ",
+    title: "Parents Day — 12th December, 2026",
     category: "Shorts",
-    description: "Parents day 12 th December, 2026 .",
+    description: "Parents Day — 12th December, 2026.",
     likes: 68
   },
-   {
+  {
     id: 12,
     youtubeId: "yHMIzCKMhjw",
-    title: "PROUD TO BE A NAVODAYAN ",
+    title: "PROUD TO BE A NAVODAYAN",
     category: "Shorts",
     description: "PROUD TO BE A NAVODAYAN.",
     likes: 46
@@ -98,31 +98,31 @@ const SCHOOL_SHORTS = [
   {
     id: 13,
     youtubeId: "jSPPP67aXtA",
-    title: "Inter house Cricket ",
+    title: "Inter-House Cricket",
     category: "Shorts",
-    description: "Inter house Cricket.",
+    description: "Inter-House Cricket.",
     likes: 46
   },
-   {
+  {
     id: 14,
-    youtubeId: "YVbnzCSw46o",
-    title: "Inter house Cricket ",
+    youtubeId: "jSPPP67aXtA",
+    title: "Inter-House Cricket",
     category: "Shorts",
-    description: "Inter house Cricket.",
+    description: "Inter-House Cricket.",
     likes: 32
   },
   {
     id: 15,
-    youtubeId: "YVbnzCSw46o",
-    title: "Inter house Cricket ",
+    youtubeId: "YVbnzCSw46o", 
+    title: "Inter-House Cricket",
     category: "Shorts",
-    description: "Inter house Cricket.",
+    description: "Inter-House Cricket.",
     likes: 25
   },
   {
     id: 16,
     youtubeId: "FrkF-AjGnTE",
-    title: "Live highlight ",
+    title: "Live Highlight",
     category: "Live",
     description: "Live highlight.",
     likes: 6
@@ -132,17 +132,17 @@ const SCHOOL_SHORTS = [
     youtubeId: "NOdSWOgOZcM",
     title: "Our Meghalaya",
     category: "Shorts",
-    description: "Our Meghalaya",
+    description: "Our Meghalaya.",
     likes: 17
   },
   {
     id: 18,
     youtubeId: "nZj2ZKBZMIY",
-    title: "Weast material use",
+    title: "Waste Material Use",
     category: "Shorts",
-    description: "Weast material use",
+    description: "Waste material use.",
     likes: 28
-  },
+  }
 ];
 
 const feed = document.getElementById('shorts-feed');
@@ -151,13 +151,15 @@ const soundHint = document.getElementById('sound-hint');
 const toast = document.getElementById('shorts-toast');
 
 const players = {};
+const playerLoading = {};
 let activeIndex = 0;
-let isMuted = true; // Starts muted so browsers allow instant auto-play on page entry
+let isMuted = true;
 let apiReady = false;
 let progressTimer = null;
 let likedIds = JSON.parse(localStorage.getItem('jnv_liked_shorts') || '[]');
 
 function showToast(msg) {
+  if (!toast) return;
   toast.textContent = msg;
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 1800);
@@ -174,10 +176,21 @@ function renderSlides() {
   feed.innerHTML = SCHOOL_SHORTS.map((item, idx) => {
     const isLiked = likedIds.includes(item.id);
     const count = item.likes + (isLiked ? 1 : 0);
+    const thumbUrl = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+
     return `
       <section class="short-slide" data-index="${idx}">
         <div class="reel-frame">
-          <div class="yt-holder">
+          <!-- Instant thumbnail preview so the screen is never black while loading -->
+          <img
+            id="poster-${idx}"
+            src="${thumbUrl}"
+            alt="${item.title}"
+            loading="${idx === 0 ? 'eager' : 'lazy'}"
+            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity 0.35s ease;background:#000;"
+          >
+
+          <div class="yt-holder" style="z-index:2;">
             <div id="yt-player-${idx}"></div>
           </div>
 
@@ -196,7 +209,7 @@ function renderSlides() {
 
             <div class="reel-controls">
               <button class="ctrl-btn" onclick="skipShort(${idx}, -5)" title="Back 5s">&#8634; -5s</button>
-              <button class="ctrl-btn" id="playbtn-${idx}" onclick="togglePlay(${idx})">Pause</button>
+              <button class="ctrl-btn" id="playbtn-${idx}" onclick="togglePlay(${idx})">Loading…</button>
               <button class="ctrl-btn" onclick="skipShort(${idx}, 5)" title="Forward 5s">+5s &#8635;</button>
               <span class="time-label" id="time-${idx}">0:00 / 0:00</span>
             </div>
@@ -239,14 +252,12 @@ function attachTapGestures() {
       const idx = parseInt(layer.dataset.index, 10);
       const now = Date.now();
       if (now - lastTap < 280) {
-        // Double tap -> Like
         if (!likedIds.includes(SCHOOL_SHORTS[idx].id)) toggleLike(idx);
         const h = document.getElementById(`heart-${idx}`);
         h.classList.remove('pop');
         void h.offsetWidth;
         h.classList.add('pop');
       } else {
-        // Single tap -> Pause / Play
         togglePlay(idx);
       }
       lastTap = now;
@@ -254,40 +265,59 @@ function attachTapGestures() {
   });
 }
 
-// Called automatically by YouTube IFrame API script
-window.onYouTubeIframeAPIReady = function () {
-  apiReady = true;
-  SCHOOL_SHORTS.forEach((item, idx) => {
-    players[idx] = new YT.Player(`yt-player-${idx}`, {
-      videoId: item.youtubeId,
-      playerVars: {
-        autoplay: idx === 0 ? 1 : 0,
-        mute: 1,
-        controls: 0,
-        rel: 0,
-        loop: 1,
-        playlist: item.youtubeId,
-        playsinline: 1,
-        modestbranding: 1,
-        iv_load_policy: 3
+// Lazy-load YouTube player ONLY when that slide is scrolled into view
+function ensurePlayer(idx) {
+  if (!apiReady || players[idx] || playerLoading[idx]) return;
+  const item = SCHOOL_SHORTS[idx];
+  if (!item) return;
+
+  playerLoading[idx] = true;
+  players[idx] = new YT.Player(`yt-player-${idx}`, {
+    videoId: item.youtubeId,
+    playerVars: {
+      autoplay: idx === activeIndex ? 1 : 0,
+      mute: isMuted ? 1 : 0,
+      controls: 0,
+      rel: 0,
+      loop: 1,
+      playlist: item.youtubeId,
+      playsinline: 1,
+      modestbranding: 1,
+      iv_load_policy: 3
+    },
+    events: {
+      onReady: (e) => {
+        playerLoading[idx] = false;
+        if (idx === activeIndex) {
+          isMuted ? e.target.mute() : e.target.unMute();
+          e.target.playVideo();
+        }
       },
-      events: {
-        onReady: (e) => {
-          if (idx === 0) e.target.playVideo();
-        },
-        onStateChange: (e) => {
-          const btn = document.getElementById(`playbtn-${idx}`);
-          if (!btn) return;
-          if (e.data === YT.PlayerState.PLAYING) btn.textContent = 'Pause';
-          if (e.data === YT.PlayerState.PAUSED) btn.textContent = 'Play';
+      onStateChange: (e) => {
+        const btn = document.getElementById(`playbtn-${idx}`);
+        const poster = document.getElementById(`poster-${idx}`);
+        if (e.data === YT.PlayerState.PLAYING) {
+          if (btn) btn.textContent = 'Pause';
+          if (poster) poster.style.opacity = '0';
+        } else if (e.data === YT.PlayerState.PAUSED) {
+          if (btn) btn.textContent = 'Play';
+        } else if (e.data === YT.PlayerState.BUFFERING) {
+          if (btn) btn.textContent = 'Buffering…';
         }
       }
-    });
+    }
   });
+}
 
+function initYouTubeAPI() {
+  if (apiReady) return;
+  apiReady = true;
+  ensurePlayer(activeIndex);
   startProgressLoop();
   observeSlides();
-};
+}
+
+window.onYouTubeIframeAPIReady = initYouTubeAPI;
 
 function startProgressLoop() {
   if (progressTimer) clearInterval(progressTimer);
@@ -307,14 +337,17 @@ function observeSlides() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const idx = parseInt(entry.target.dataset.index, 10);
-      const p = players[idx];
-      if (!p || typeof p.playVideo !== 'function') return;
       if (entry.isIntersecting) {
         activeIndex = idx;
-        isMuted ? p.mute() : p.unMute();
-        p.playVideo();
+        ensurePlayer(idx);
+        const p = players[idx];
+        if (p && typeof p.playVideo === 'function') {
+          isMuted ? p.mute() : p.unMute();
+          p.playVideo();
+        }
       } else {
-        p.pauseVideo();
+        const p = players[idx];
+        if (p && typeof p.pauseVideo === 'function') p.pauseVideo();
       }
     });
   }, { root: feed, threshold: 0.65 });
@@ -331,6 +364,7 @@ function flashIcon(idx, symbol) {
 }
 
 function togglePlay(idx) {
+  ensurePlayer(idx);
   const p = players[idx];
   if (!p || typeof p.getPlayerState !== 'function') return;
   if (p.getPlayerState() === YT.PlayerState.PLAYING) {
@@ -360,18 +394,18 @@ function seekBar(event, idx) {
 
 function toggleMute() {
   isMuted = !isMuted;
-  soundHint.classList.add('hide');
+  soundHint?.classList.add('hide');
   Object.values(players).forEach(p => {
     if (p && typeof p.mute === 'function') isMuted ? p.mute() : p.unMute();
   });
-  globalMuteBtn.innerHTML = isMuted ? '&#128263; Unmute' : '&#128266; Mute';
+  if (globalMuteBtn) globalMuteBtn.innerHTML = isMuted ? '&#128263; Unmute' : '&#128266; Mute';
   document.querySelectorAll('.mute-icon').forEach(el => {
     el.innerHTML = isMuted ? '&#128263;' : '&#128266;';
   });
 }
 
-globalMuteBtn.addEventListener('click', toggleMute);
-soundHint.addEventListener('click', () => {
+globalMuteBtn?.addEventListener('click', toggleMute);
+soundHint?.addEventListener('click', () => {
   if (isMuted) toggleMute();
   soundHint.classList.add('hide');
 });
@@ -420,3 +454,8 @@ document.addEventListener('keydown', (e) => {
 });
 
 renderSlides();
+
+// Fallback check in case YT API finished loading before shorts.js ran
+if (window.YT && window.YT.Player) {
+  initYouTubeAPI();
+}
