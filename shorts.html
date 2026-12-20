@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>JNV Shorts | Vertical Reels — JNV Hailakandi</title>
+  <link rel="icon" type="image/jpeg" href="jnv-logo.jpg">
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="description" content="Watch bite-sized vertical shorts and campus reels from Jawahar Navodaya Vidyalaya, Hailakandi (@ourjnvhailakandi) in an Instagram Reels-style feed.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jnvhkdweb.netlify.app/shorts.html">
+  <meta property="og:title" content="JNV Shorts — Campus Reels | JNV Hailakandi">
+  <meta property="og:description" content="Swipe through morning assemblies, sports moments, cultural highlights, and campus reels from JNV Hailakandi.">
+  <meta property="og:url" content="https://jnvhkdweb.netlify.app/shorts.html">
+  <meta property="og:image" content="https://jnvhkdweb.netlify.app/assembly.jpg">
+
+  <style>
+    html, body.shorts-page {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      overflow: hidden;
+      background: #000;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Compact Floating Top Bar */
+    .shorts-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.78), transparent);
+      pointer-events: none;
+    }
+    .shorts-topbar a, .shorts-topbar button { pointer-events: auto; }
+    .shorts-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .shorts-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+    .shorts-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-pill {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .top-pill:hover { background: var(--gold); color: #0b2545; border-color: var(--gold); }
+
+    /* Snap-Scrolling Feed Container */
+    .shorts-feed {
+      height: 100dvh;
+      width: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .shorts-feed::-webkit-scrollbar { display: none; }
+
+    /* Single Short Slide */
+    .short-slide {
+      height: 100dvh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #05080f;
+    }
+
+    /* 9:16 Vertical Reel Frame */
+    .reel-frame {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 440px;
+      background: #000;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,0,0,0.9);
+    }
+    @media (min-width: 540px) {
+      .reel-frame {
+        height: 94dvh;
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,0.12);
+      }
+    }
+
+    /* Embedded YouTube Player Container */
+    .yt-holder {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* Taps go to our custom overlay */
+    }
+    .yt-holder iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      transform: scale(1.02);
+    }
+
+    /* Tap / Double-Tap Gesture Layer */
+    .gesture-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    /* Center Feedback Icons (Pause / Play / Heart Burst) */
+    .center-flash {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      z-index: 8;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .center-flash.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .heart-burst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 5.5rem;
+      color: #ff2d55;
+      z-index: 9;
+      pointer-events: none;
+      text-shadow: 0 8px 30px rgba(255,45,85,0.65);
+    }
+    .heart-burst.pop {
+      animation: heartPop 0.7s ease forwards;
+    }
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      35% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
+    }
+
+    /* Bottom Gradient + Caption + Playback Controls */
+    .reel-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 70px;
+      z-index: 10;
+      padding: 60px 16px 18px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.88));
+      pointer-events: none;
+    }
+    .reel-bottom * { pointer-events: auto; }
+    .reel-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .reel-author img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      object-fit: cover;
+    }
+    .reel-cat {
+      background: rgba(245,158,11,0.22);
+      border: 1px solid rgba(245,158,11,0.55);
+      color: #fde68a;
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .reel-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .reel-desc {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    /* Skip / Play-Pause / Time Bar */
+    .reel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ctrl-btn {
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+    .ctrl-btn:hover { background: var(--gold); color: #0b2545; border-color: var(--gold); }
+    .time-label { font-size: 0.72rem; color: #cbd5e1; margin-left: auto; font-variant-numeric: tabular-nums; }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    /* Right-Side Instagram Action Rail */
+    .action-rail {
+      position: absolute;
+      right: 12px;
+      bottom: 24px;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .rail-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .rail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .rail-btn:hover .rail-icon { transform: scale(1.1); background: rgba(255,255,255,0.22); }
+    .rail-btn.liked .rail-icon { color: #ff2d55; background: rgba(255,45,85,0.18); }
+
+    /* Toast Notification */
+    .shorts-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .shorts-toast.show { opacity: 1; }
+
+    /* Start Sound Banner (Browser autoplay policy) */
+    .sound-hint {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #0b2545;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 1500;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+    .sound-hint.hide { display: none; }
+  </style>
+</head>
+<body class="shorts-page">
+
+  <header class="shorts-topbar">
+    <a href="index.html" class="shorts-brand">
+      <img src="jnv-logo.jpg" alt="JNV Hailakandi Logo">
+      <span>JNV Shorts</span>
+    </a>
+    <div class="shorts-top-actions">
+      <button id="global-mute-btn" class="top-pill" title="Mute / Unmute">&#128263; Unmute</button>
+      <a href="videos.html" class="top-pill">Full Videos</a>
+      <a href="index.html" class="top-pill">Home</a>
+    </div>
+  </header>
+
+  <main id="shorts-feed" class="shorts-feed"></main>
+
+  <button id="sound-hint" class="sound-hint">&#128266; Tap to turn on sound</button>
+  <div id="shorts-toast" class="shorts-toast"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="shorts.js"></script>
+</body>
+</html>
