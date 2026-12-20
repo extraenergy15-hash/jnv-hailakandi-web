@@ -3,17 +3,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | JNV Hailakandi — History, Vision & Faculty</title>
+  <title>About Us | JNV Hailakandi — Legacy, Vision, Academics & Governance</title>
   <link rel="icon" type="image/jpeg" href="jnv-logo.jpg">
   <link rel="stylesheet" href="style.css">
 
-  <meta name="description" content="Learn about Jawahar Navodaya Vidyalaya Hailakandi, established in 1997. Led by Principal Vikram Singh Rawat with 549 students and ~30 dedicated teachers under NVS.">
+  <meta name="description" content="About Jawahar Navodaya Vidyalaya (JNV) Hailakandi, Assam (Est. 1997). CBSE Affiliation No. 240018, School Code 39251, UDISE+ 18230306907. Led by Principal Vikram Singh Rawat with 549 students and ~30 teachers.">
+  <meta name="keywords" content="About JNV Hailakandi, Jawahar Navodaya Vidyalaya Monacherra, CBSE 240018, NVS Shillong, JNV Hailakandi Principal, Hailakandi Assam school">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jnvhkdweb.netlify.app/about.html">
+
+  <meta property="og:type" content="website">
   <meta property="og:title" content="About JNV Hailakandi | Est. 1997">
-  <meta property="og:description" content="History, leadership, student strength (549), and CBSE residential mission of JNV Hailakandi.">
+  <meta property="og:description" content="Legacy, vision, academics, residential life, achievements, and governance of Jawahar Navodaya Vidyalaya, Hailakandi.">
   <meta property="og:url" content="https://jnvhkdweb.netlify.app/about.html">
-  <meta property="og:image" content="https://jnvhkdweb.netlify.app/principal%20jnv%20hkd.jpg">
+  <meta property="og:image" content="https://jnvhkdweb.netlify.app/principal-jnv-hkd.jpg">
+  <meta property="og:site_name" content="JNV Hailakandi">
+
+  <style>
+    .vision-callout {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      border-left: 5px solid var(--gold);
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+    }
+    .vision-callout span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .vision-callout p { color: #e2e8f0; font-size: 0.96rem; margin: 0; }
+
+    .info-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    .info-table th, .info-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .info-table thead th {
+      background: var(--navy);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .info-table tbody tr:last-child td { border-bottom: none; }
+    .info-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .info-table .label-col {
+      font-weight: 600;
+      color: var(--navy);
+      width: 34%;
+      white-space: nowrap;
+    }
+
+    .snapshot-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .snapshot-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+    .snapshot-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .snapshot-list strong { color: var(--navy); font-weight: 600; white-space: nowrap; }
+    .snapshot-list span { text-align: right; }
+
+    .placeholder-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .section-alt {
+      background: #f1f5f9;
+      padding: 68px 24px;
+    }
+    .section-alt-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      color: #78350f;
+      font-size: 0.92rem;
+      margin-top: 24px;
+    }
+    .house-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .house-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .pill-aravali { background: #2563eb; }
+    .pill-nilgiri { background: #16a34a; }
+    .pill-shivalik { background: #dc2626; }
+    .pill-udaigiri { background: #ca8a04; }
+
+    .stats-inline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .mini-stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .mini-stat h4 { font-size: 1.5rem; color: var(--navy); }
+    .mini-stat p { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+    @media (max-width: 640px) {
+      .snapshot-list li { flex-direction: column; gap: 2px; }
+      .snapshot-list span { text-align: left; }
+      .info-table .label-col { white-space: normal; }
+    }
+  </style>
 </head>
 <body>
 
@@ -40,43 +188,287 @@
 
   <section class="page-banner">
     <h1>About JNV Hailakandi</h1>
-    <p>Empowering young minds with quality residential education since 1997.</p>
+    <p>Empowering rural talent with quality, equitable residential education in Assam’s Barak Valley since 1997.</p>
   </section>
 
+  <!-- 1. Legacy & Vision + School Snapshot -->
   <section class="section">
-    <div class="grid-2 reveal">
+    <div class="grid-2 reveal" style="align-items:start;">
       <div>
-        <h2 style="color:var(--navy);margin-bottom:14px;">Our Legacy & Vision</h2>
+        <span style="color:var(--gold-dark);font-weight:700;font-size:0.82rem;letter-spacing:1.2px;text-transform:uppercase;">Since 1997</span>
+        <h2 style="color:var(--navy);font-size:2rem;margin:6px 0 16px;">Our Legacy & Vision</h2>
         <p style="color:var(--text-muted);margin-bottom:14px;">
-          Established in <strong>1997</strong>, Jawahar Navodaya Vidyalaya, Hailakandi is a fully residential, co-educational CBSE institution under the Navodaya Vidyalaya Samiti (Ministry of Education, Government of India).
+          Established in <strong>1997</strong> at Monacherra (Lala Block) in Assam’s Barak Valley, <strong>Jawahar Navodaya Vidyalaya, Hailakandi</strong> is a fully residential, co-educational senior secondary institution affiliated to the Central Board of Secondary Education (CBSE). Operating under the <strong>Navodaya Vidyalaya Samiti (NVS)</strong>—an autonomous organization of the Department of School Education and Literacy, Ministry of Education, Government of India—and guided regionally by the <strong>NVS Regional Office, Shillong</strong>, the Vidyalaya embodies the vision of the National Policy on Education (1986) and aligns with the National Education Policy (NEP) 2020.
+        </p>
+        <p style="color:var(--text-muted);margin-bottom:14px;">
+          For more than a quarter century, JNV Hailakandi has worked to identify talented children—predominantly from rural areas—and offer them modern, equitable, and value-driven education free of socio-economic barriers. In <strong>2023</strong>, the Vidyalaya marked its <strong>Silver Jubilee</strong>, bringing together alumni, educators, and well-wishers to celebrate 25 years of service to the district.
         </p>
         <p style="color:var(--text-muted);">
-          Led by Principal <strong>Vikram Singh Rawat</strong>, the school serves <strong>549 students</strong> (324 boys and 225 girls) with approximately <strong>30 dedicated teachers</strong> providing holistic academic, athletic, and cultural development.
+          Led by Principal <strong>Vikram Singh Rawat</strong>, the school serves <strong>549 students</strong> (324 boys and 225 girls) supported by approximately <strong>30 dedicated teachers</strong>, fostering academic rigor alongside athletic, cultural, and civic development.
+        </p>
+
+        <div class="vision-callout">
+          <span>Vision Statement</span>
+          <p>To cultivate confident, compassionate, and future-ready learners from all sections of society—especially rural youth—through holistic residential education that harmonizes modern academics, Indian cultural heritage, environmental awareness, and national integration.</p>
+        </div>
+      </div>
+
+      <aside class="card" style="padding:26px;">
+        <h3 style="color:var(--navy);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gold);">School Snapshot</h3>
+        <ul class="snapshot-list">
+          <li><strong>Full Name</strong><span><span class="placeholder-tag">[PM SHRI]</span> JNV Hailakandi</span></li>
+          <li><strong>Established</strong><span>1997 (Silver Jubilee: 2023)</span></li>
+          <li><strong>Location</strong><span>Monacherra, Lala Block, Hailakandi, Assam <span class="placeholder-tag">[Confirm PIN: 788164 / 788152]</span></span></li>
+          <li><strong>Management</strong><span>NVS (Ministry of Education, GoI)</span></li>
+          <li><strong>Regional Office</strong><span>NVS RO, Shillong (Meghalaya)</span></li>
+          <li><strong>School Type</strong><span>Residential, Co-Ed (Classes VI–XII)</span></li>
+          <li><strong>Affiliation</strong><span>CBSE No. 240018 (Valid till 31 Mar 2030)</span></li>
+          <li><strong>School / UDISE+</strong><span>39251 • UDISE+ 18230306907</span></li>
+          <li><strong>VMC Chairman</strong><span>District Commissioner, Hailakandi (Shri Jay Vikas, IAS)</span></li>
+          <li><strong>Principal</strong><span>Vikram Singh Rawat</span></li>
+          <li><strong>Student Strength</strong><span>549 (324 Boys • 225 Girls)</span></li>
+          <li><strong>Faculty Strength</strong><span>~30 Teachers (~18.3:1 Ratio)</span></li>
+          <li><strong>Campus Area</strong><span><span class="placeholder-tag">[Confirm acres/hectares]</span></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Mission & Core Objectives -->
+  <div class="section-alt">
+    <div class="section-alt-inner">
+      <div class="section-header reveal">
+        <span>Our Purpose</span>
+        <h2>Mission & Core Objectives</h2>
+        <p>Guided by the national mandate of the Navodaya Vidyalaya Scheme, JNV Hailakandi is committed to four core objectives.</p>
+      </div>
+
+      <div class="grid-4 reveal">
+        <div class="card">
+          <div class="card-icon">&#127793;</div>
+          <h3>Nurturing Rural Talent</h3>
+          <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">Selecting gifted children on merit and delivering modern residential schooling comparable to the best institutions, without regard to family income.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127891;</div>
+          <h3>Holistic Character</h3>
+          <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">Pairing strong CBSE academics with physical education, visual and performing arts, adventure activities, environmental awareness, and moral values.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127757;</div>
+          <h3>National Integration</h3>
+          <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">Implementing the Three-Language Formula alongside NVS’s inter-regional Class IX Migration Scheme to foster respect for India’s cultural diversity.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#11088;</div>
+          <h3>Pace-Setting Leadership</h3>
+          <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">Serving as a focal point in Hailakandi district for raising overall school education quality by sharing pedagogical practices and facilities.</p>
+        </div>
+      </div>
+
+      <div class="note-box reveal">
+        <strong>Advancing the PM SHRI Mission</strong> <span class="placeholder-tag">[Confirm official sanction]</span><br>
+        As part of the PM ScHools for Rising India (PM SHRI) initiative, the Vidyalaya promotes NEP 2020 through six pillars: curriculum, pedagogy, and assessment; access and infrastructure; human resources and school leadership; management, monitoring, and governance; inclusive practices and gender equity; and beneficiary satisfaction.
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Academics, Admissions & Fee Policy -->
+  <section class="section">
+    <div class="section-header reveal">
+      <span>Classes VI to XII</span>
+      <h2>Academics, Admissions & Fee Policy</h2>
+      <p>A continuous seven-year residential program under the CBSE curriculum designed for merit and equity.</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="card-icon">&#128218;</div>
+        <h3>Curriculum & Streams</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">
+          Medium of instruction is the mother tongue/regional language up to Class VIII, transitioning to English for Maths & Science and Hindi/English for Social Science.
+        </p>
+        <p style="color:var(--text-muted);margin-top:10px;font-size:0.9rem;">
+          <strong>Class X:</strong> English, Hindi Course-B, Mathematics, Science, Social Science.<br>
+          <strong>Class XII:</strong> Science & Commerce streams (Physics, Chemistry, Biology, Maths, Economics, Business Studies, Accountancy, Informatics Practices). <span class="placeholder-tag">[Confirm Humanities]</span>
         </p>
       </div>
+
       <div class="card">
-        <h3 style="color:var(--navy);margin-bottom:12px;">School Snapshot</h3>
-        <ul style="list-style:none;display:grid;gap:10px;color:var(--text-muted);">
-          <li><strong>Established:</strong> 1997</li>
-          <li><strong>Principal:</strong> Vikram Singh Rawat</li>
-          <li><strong>Total Students:</strong> 549 (324 Boys, 225 Girls)</li>
-          <li><strong>Faculty:</strong> ~30 Teachers</li>
-          <li><strong>Board:</strong> CBSE (Classes VI to XII)</li>
-        </ul>
+        <div class="card-icon">&#128221;</div>
+        <h3>JNVST Admissions</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">
+          Main entry into Class VI takes place annually through the merit-based <strong>Jawahar Navodaya Vidyalaya Selection Test (JNVST)</strong> conducted by CBSE (up to 80 students per batch). Lateral entry to Classes IX and XI is held strictly against vacant seats.
+        </p>
+        <p style="color:var(--text-muted);margin-top:10px;font-size:0.9rem;">
+          At least <strong>75%</strong> of seats are filled from rural areas and a minimum of <strong>one-third (33.3%)</strong> are reserved for girls, alongside SC/ST, 27% OBC, and Divyang (PwD) reservations as per NVS norms.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">&#128176;</div>
+        <h3>Free Education & VVN</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">
+          Boarding, lodging, uniforms, textbooks, and stationery are provided <strong>free of charge</strong>. Under the NVS Class XI Prospectus (2026–27), a nominal Vidyalaya Vikas Nidhi (VVN) of <strong>&#8377;600/month</strong> applies only to non-exempt students in Classes IX–XII.
+        </p>
+        <p style="color:var(--text-muted);margin-top:10px;font-size:0.9rem;">
+          Classes VI–VIII, all girls, SC/ST, Divyang, and BPL wards are completely exempt. For non-exempt wards of government employees, VVN is &#8377;1,500/month or actual CEA received, whichever is less (minimum &#8377;600/month).
+        </p>
       </div>
     </div>
   </section>
+
+  <!-- 4. Residential Campus Life & House System -->
+  <div class="section-alt">
+    <div class="section-alt-inner">
+      <div class="grid-2 reveal" style="align-items:start;">
+        <div>
+          <span style="color:var(--gold-dark);font-weight:700;font-size:0.82rem;letter-spacing:1.2px;text-transform:uppercase;">Campus Life</span>
+          <h2 style="color:var(--navy);font-size:1.95rem;margin:6px 0 14px;">Residential Living & The House System</h2>
+          <p style="color:var(--text-muted);margin-bottom:14px;">
+            Life at JNV Hailakandi centers on community living across separate boys’ and girls’ hostels organized into the four classic Navodaya Houses named after India’s mountain ranges. Inter-house participation spans daily assemblies, academics, sports, cleanliness drives, Sunday movie screenings, and cultural evenings.
+          </p>
+          <div class="house-pill-row">
+            <span class="house-pill pill-aravali">Aravali House</span>
+            <span class="house-pill pill-nilgiri">Nilgiri House</span>
+            <span class="house-pill pill-shivalik">Shivalik House</span>
+            <span class="house-pill pill-udaigiri">Udaygiri House</span>
+          </div>
+          <p style="color:var(--text-muted);margin-top:18px;font-size:0.92rem;">
+            <strong>Connectivity:</strong> Situated in Monacherra—roughly 3 km from Monacherra Railway Station, 12 km from Hailakandi Bus Stand, and 90 km from Silchar Airport (Kumbhirgram).
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--navy);margin-bottom:12px;">Campus Facilities</h3>
+          <ul style="color:var(--text-muted);padding-left:18px;display:grid;gap:8px;font-size:0.92rem;">
+            <li>Instructional classrooms & dedicated IT/computer labs (48–55 systems <span class="placeholder-tag">[Confirm count]</span>).</li>
+            <li>Library <span class="placeholder-tag">[Confirm updated book count]</span>, activity rooms, and music room.</li>
+            <li>Open playgrounds for Cricket, Football, and Basketball, plus indoor games (Chess & Carrom).</li>
+            <li>Opportunities in Drawing, Painting, Dance, and Music.</li>
+            <li>Pucca boundary wall, electricity, tap water, and separate boys’ & girls’ toilets <span class="placeholder-tag">[Confirm medical room, hostel capacity, dining hall & smart classrooms]</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. National Integration, Achievements & Alumni -->
+  <section class="section">
+    <div class="section-header reveal">
+      <span>Excellence Beyond Classrooms</span>
+      <h2>National Integration, Achievements & Alumni</h2>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="card-icon">&#128642;</div>
+        <h3>Migration Scheme</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">
+          Under NVS’s Class IX Migration Scheme, 30% of Class IX students spend one academic year in a paired JNV in a different linguistic region to deepen mutual understanding of India’s diversity. <span class="placeholder-tag">[Insert paired district/state]</span>
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127942;</div>
+        <h3>Academics & Sports</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">
+          100% pass result highlighted in Class X CBSE (2023–24), regular NDST (Dakshana) invitees, and regional science/space quiz participants. Proud host venue for the Assam Cluster Chess Meets (U-14/U-17 in July 2024; U-19 Boys in April 2026). <span class="placeholder-tag">[Add 2024–25 / 2025–26 results & NCC/NSS]</span>
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#129309;</div>
+        <h3>Alumni Legacy</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.9rem;">
+          Graduates stay strongly connected to campus life through milestone reunions, including the <strong>25th Silver Jubilee Celebration & Alumni Meet (2023)</strong> and <strong>Alumni Meet 2026</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Governance & District Context -->
+  <div class="section-alt">
+    <div class="section-alt-inner">
+      <div class="section-header reveal">
+        <span>Governance & Region</span>
+        <h2>Administrative Hierarchy & District Context</h2>
+        <p>Public oversight supporting JNV Hailakandi and the rural landscape of the Barak Valley it serves.</p>
+      </div>
+
+      <div class="info-table-wrap reveal">
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>Governance Tier</th>
+              <th>Authority / Office</th>
+              <th>Key Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label-col">Ministry</td>
+              <td>Ministry of Education, Government of India</td>
+              <td>Department of School Education & Literacy</td>
+            </tr>
+            <tr>
+              <td class="label-col">Apex Body</td>
+              <td>Navodaya Vidyalaya Samiti (NVS) HQ</td>
+              <td>B-15, Institutional Area, Sector-62, Noida, UP – 201309</td>
+            </tr>
+            <tr>
+              <td class="label-col">Regional Office</td>
+              <td>NVS Regional Office, Shillong</td>
+              <td>Temple Road, Barik Point, Lachumiere, Shillong – 793001, Meghalaya (Ph: 0364-2500331); oversees ~98 JNVs across all 8 Northeastern states</td>
+            </tr>
+            <tr>
+              <td class="label-col">District Oversight</td>
+              <td>Vidyalaya Management Committee (VMC)</td>
+              <td>Chaired ex-officio by the District Commissioner, Hailakandi (Shri Jay Vikas, IAS)</td>
+            </tr>
+            <tr>
+              <td class="label-col">School Leadership</td>
+              <td>Principal, Vice-Principal & Faculty</td>
+              <td>On-campus academic, residential, and administrative leadership at Monacherra, Hailakandi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stats-inline reveal">
+        <div class="mini-stat">
+          <h4>~1,327 km&sup2;</h4>
+          <p>Hailakandi District Area</p>
+        </div>
+        <div class="mini-stat">
+          <h4>58.22%</h4>
+          <p>Forest Area (2023 data)</p>
+        </div>
+        <div class="mini-stat">
+          <h4>92.7%</h4>
+          <p>Rural Population (2011 Census)</p>
+        </div>
+        <div class="mini-stat">
+          <h4>74.3%</h4>
+          <p>Overall Literacy Rate (7+)</p>
+        </div>
+      </div>
+
+      <p style="color:var(--text-muted);font-size:0.9rem;text-align:center;max-width:860px;margin:20px auto 0;" class="reveal">
+        In a predominantly rural district (611,156 rural vs. 48,140 urban residents per the 2011 Census; rural literacy 72.73%), JNV Hailakandi plays a vital role in expanding access to quality secondary and senior secondary education.
+      </p>
+    </div>
+  </div>
 
   <footer>
     <div class="footer-grid">
       <div>
         <h4>JNV Hailakandi</h4>
-        <p style="font-size:0.88rem;">Jawahar Navodaya Vidyalaya, Hailakandi, Assam.</p>
+        <p style="font-size:0.88rem;">Jawahar Navodaya Vidyalaya, Monacherra, Hailakandi, Assam.</p>
       </div>
       <div>
         <h4>Quick Links</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
           <li><a href="academics.html">Academics</a></li>
           <li><a href="videos.html">JNV Stream (Videos)</a></li>
           <li><a href="contact.html">Contact</a></li>
