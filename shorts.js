@@ -46,7 +46,103 @@ const SCHOOL_SHORTS = [
     category: "Live",
     description: "Special ceremony highlights from @ourjnvhailakandi.",
     likes: 98
-  }
+  },
+  {
+    id: 7,
+    youtubeId: "Iih8NLYIrA4",
+    title: "Invitation for Alumni",
+    category: "Shorts",
+    description: "Invitation for Alumni.",
+    likes: 20
+  },
+  {
+    id: 8,
+    youtubeId: "e6Q8aYzB28Q",
+    title: "Live highlight",
+    category: "Live",
+    description: "Live highlight.",
+    likes: 11
+  },
+  {
+    id: 9,
+    youtubeId: "dLFS66ivR8k",
+    title: "Invitation of Alumni Meet",
+    category: "Shorts",
+    description: "Invitation of Alumni Meet.",
+    likes: 43
+  },
+  {
+    id: 10,
+    youtubeId: "fpe65VmLOgU",
+    title: "Live highlight",
+    category: "Live",
+    description: "Live highlight.",
+    likes: 5
+  },
+  {
+    id: 11,
+    youtubeId: "5H2Ub7_dipk",
+    title: "Parents day 12 th December, 2026 ",
+    category: "Shorts",
+    description: "Parents day 12 th December, 2026 .",
+    likes: 68
+  },
+   {
+    id: 12,
+    youtubeId: "yHMIzCKMhjw",
+    title: "PROUD TO BE A NAVODAYAN ",
+    category: "Shorts",
+    description: "PROUD TO BE A NAVODAYAN.",
+    likes: 46
+  },
+  {
+    id: 13,
+    youtubeId: "jSPPP67aXtA",
+    title: "Inter house Cricket ",
+    category: "Shorts",
+    description: "Inter house Cricket.",
+    likes: 46
+  },
+   {
+    id: 14,
+    youtubeId: "YVbnzCSw46o",
+    title: "Inter house Cricket ",
+    category: "Shorts",
+    description: "Inter house Cricket.",
+    likes: 32
+  },
+  {
+    id: 15,
+    youtubeId: "YVbnzCSw46o",
+    title: "Inter house Cricket ",
+    category: "Shorts",
+    description: "Inter house Cricket.",
+    likes: 25
+  },
+  {
+    id: 16,
+    youtubeId: "FrkF-AjGnTE",
+    title: "Live highlight ",
+    category: "Live",
+    description: "Live highlight.",
+    likes: 6
+  },
+  {
+    id: 17,
+    youtubeId: "NOdSWOgOZcM",
+    title: "Our Meghalaya",
+    category: "Shorts",
+    description: "Our Meghalaya",
+    likes: 17
+  },
+  {
+    id: 18,
+    youtubeId: "nZj2ZKBZMIY",
+    title: "Weast material use",
+    category: "Shorts",
+    description: "Weast material use",
+    likes: 28
+  },
 ];
 
 const feed = document.getElementById('shorts-feed');
