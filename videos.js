@@ -46,6 +46,102 @@ const SCHOOL_VIDEOS = [
     description: "Watch recorded live broadcasts of special ceremonies and celebrations.",
     youtubeId: "sIiWhrwPxh4",
     fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 7,
+    title: "Jana gana mana",
+    category: "Live Streams",
+    description: "Jana gana mana.",
+    youtubeId: "OV_rFs5lF6s",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 8,
+    title: "Morning Assembly December 2026",
+    category: "Live Streams",
+    description: "Morning Assembly December 2026.",
+    youtubeId: "8Otz5RcztPo",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 9,
+    title: "Chol Chol Chol",
+    category: "Live Streams",
+    description: "Morning Assembly 2026.",
+    youtubeId: "lnsXdPda1Lg",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 10,
+    title: "Morning Assembly 16th December 2026",
+    category: "Live Streams",
+    description: "Morning Assembly 16th December 2026.",
+    youtubeId: "b6pAWtNhAjo",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 11,
+    title: "Morning Assembly 12th December 2026",
+    category: "Live Streams",
+    description: "Morning Assembly 12th December 2026.",
+    youtubeId: "f2BHX6DypmY",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 12,
+    title: "Dining Hall Manners",
+    category: "Live Streams",
+    description: "Dining Hall Manners December 2026.",
+    youtubeId: "6tOK5PoJRWo",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 13,
+    title: "Alumni Meet 2026",
+    category: "Live Streams",
+    description: "Alumni Meet December 2026 JNV Hailakandi.",
+    youtubeId: "CIdwyJJx-Ec",
+    fallbackThumb: "assembly.jpg"
+  },
+   {
+    id: 14,
+    title: "Morning Assembly",
+    category: "Live Streams",
+    description: "Morning Assembly 4th December 2026 JNV Hailakandi.",
+    youtubeId: "XxGbYiA_HzU",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 15,
+    title: "World AIDS Day",
+    category: "Live Streams",
+    description: "World AIDS Day December 2026 JNV Hailakandi.",
+    youtubeId: "OCGnuhMPeCo",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 16,
+    title: "World AIDS Day Campaign",
+    category: "Live Streams",
+    description: "World AIDS Day Campaign December 2026 JNV Hailakandi.",
+    youtubeId: "n0m6sMa9KGI",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 17,
+    title: "About Indian Constitution",
+    category: "Live Streams",
+    description: "About Indian Constitution December 2026 JNV Hailakandi.",
+    youtubeId: "A13ywsLVOd8",
+    fallbackThumb: "assembly.jpg"
+  },
+  {
+    id: 18,
+    title: "Constitution Day oath taking ",
+    category: "Live Streams",
+    description: "Constitution Day oath taking December 2026 JNV Hailakandi.",
+    youtubeId: "SoqDPcxcuTc",
+    fallbackThumb: "assembly.jpg"
   }
 ];
 
