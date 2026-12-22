@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Profile | JNV Hailakandi</title>
+  <link rel="icon" type="image/jpeg" href="jnv-logo.jpg">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .profile-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 68px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      margin-bottom: 24px;
+    }
+    .back-link:hover { color: var(--gold-dark); }
+
+    .profile-hero {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .profile-photo {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      min-height: 280px;
+    }
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .profile-info {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .p-tag {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .p-tag.navy { background: #e2e8f0; color: var(--navy); }
+    .profile-info h1 { color: var(--navy); font-size: 2rem; margin-bottom: 6px; }
+    .profile-role { color: var(--gold-dark); font-weight: 600; font-size: 1.02rem; margin-bottom: 8px; }
+    .profile-loc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+    .profile-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .profile-section h2 {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+    .profile-section p {
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+    .profile-section p:last-child { margin-bottom: 0; }
+
+    .memory-card {
+      background: #f8fafc;
+      border-left: 4px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 8px;
+      color: #334155;
+      font-style: italic;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .memory-card:last-child { margin-bottom: 0; }
+
+    .ach-list {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .profile-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .pnav-btn {
+      padding: 10px 18px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .pnav-btn:hover { background: var(--gold); color: var(--navy); }
+
+    @media (max-width: 720px) {
+      .profile-hero { grid-template-columns: 1fr; }
+      .profile-photo { height: 260px; }
+      .profile-info { padding: 22px; }
+      .profile-info h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="jnv-logo.jpg" alt="JNV Hailakandi Logo">
+        <div class="brand-text">
+          <h2>JNV Hailakandi</h2>
+          <span>Navodaya Vidyalaya Samiti • Est. 1997</span>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="alumni.html" class="active">Alumni</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="shorts.html">Shorts</a></li>
+        <li><a href="videos.html" class="stream-btn">&#9654; JNV Stream</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="profile-wrap" id="profile-root"></main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>JNV Hailakandi</h4>
+        <p style="font-size:0.88rem;">Jawahar Navodaya Vidyalaya, Monacherra, Hailakandi, Assam.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="alumni.html">All Alumni</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="videos.html">JNV Stream (Videos)</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Our School</h4>
+        <div class="social-links">
+          <a href="https://www.youtube.com/@ourjnvhailakandi" target="_blank" rel="noopener noreferrer" class="social-pill">YouTube</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Jawahar Navodaya Vidyalaya, Hailakandi.</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="alumni-data.js"></script>
+  <script>
+    const root = document.getElementById('profile-root');
+    const params = new URLSearchParams(window.location.search);
+    const targetId = params.get('id');
+
+    const idx = ALUMNI_DATA.findIndex(a => a.id === targetId);
+    const alumni = idx !== -1 ? ALUMNI_DATA[idx] : null;
+
+    if (!alumni) {
+      root.innerHTML = `
+        <div class="profile-section" style="text-align:center;">
+          <h2>Alumni Profile Not Found</h2>
+          <p>This profile link may have been moved or removed.</p>
+          <a href="alumni.html" class="pnav-btn" style="display:inline-block;margin-top:14px;">&larr; Browse All Alumni</a>
+        </div>
+      `;
+    } else {
+      document.title = `${alumni.name} (Batch ${alumni.batch}) | JNV Hailakandi Alumni`;
+      const prev = ALUMNI_DATA[(idx - 1 + ALUMNI_DATA.length) % ALUMNI_DATA.length];
+      const next = ALUMNI_DATA[(idx + 1) % ALUMNI_DATA.length];
+
+      const socialHtml = [
+        alumni.social?.linkedin ? `<a href="${alumni.social.linkedin}" target="_blank" rel="noopener noreferrer" class="social-pill" style="background:var(--navy);color:#fff;">LinkedIn</a>` : '',
+        alumni.social?.instagram ? `<a href="${alumni.social.instagram}" target="_blank" rel="noopener noreferrer" class="social-pill" style="background:var(--navy);color:#fff;">Instagram</a>` : '',
+        alumni.social?.email ? `<a href="mailto:${alumni.social.email}" class="social-pill" style="background:var(--navy);color:#fff;">Email</a>` : ''
+      ].join('');
+
+      root.innerHTML = `
+        <a href="alumni.html" class="back-link">&larr; Back to All Alumni</a>
+
+        <section class="profile-hero">
+          <div class="profile-photo">
+            <img src="${alumni.photo}" alt="${alumni.name}">
+          </div>
+          <div class="profile-info">
+            <div class="profile-tags">
+              <span class="p-tag">Batch of ${alumni.batch}</span>
+              <span class="p-tag navy">${alumni.house} House</span>
+            </div>
+            <h1>${alumni.name}</h1>
+            <div class="profile-role">${alumni.currentRole} — ${alumni.organization}</div>
+            <div class="profile-loc">${alumni.location}</div>
+            ${socialHtml ? `<div class="social-links">${socialHtml}</div>` : ''}
+          </div>
+        </section>
+
+        <section class="profile-section">
+          <h2>Biography</h2>
+          ${alumni.fullBio.map(p => `<p>${p}</p>`).join('')}
+        </section>
+
+        ${alumni.achievements?.length ? `
+          <section class="profile-section">
+            <h2>Highlights & Achievements</h2>
+            <ul class="ach-list">
+              ${alumni.achievements.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </section>
+        ` : ''}
+
+        ${alumni.memories?.length ? `
+          <section class="profile-section">
+            <h2>School Memories</h2>
+            ${alumni.memories.map(m => `<div class="memory-card">&ldquo;${m}&rdquo;</div>`).join('')}
+          </section>
+        ` : ''}
+
+        <div class="profile-nav">
+          <a href="alumni-profile.html?id=${encodeURIComponent(prev.id)}" class="pnav-btn">&larr; ${prev.name}</a>
+          <a href="alumni-profile.html?id=${encodeURIComponent(next.id)}" class="pnav-btn">${next.name} &rarr;</a>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

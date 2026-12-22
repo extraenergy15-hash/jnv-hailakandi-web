@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Directory | JNV Hailakandi — Our Pride & Legacy</title>
+  <link rel="icon" type="image/jpeg" href="jnv-logo.jpg">
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="description" content="Explore the official alumni directory of Jawahar Navodaya Vidyalaya, Hailakandi. Read biographies, career journeys, and campus memories of Navodayans.">
+  <link rel="canonical" href="https://jnvhkdweb.netlify.app/alumni.html">
+
+  <style>
+    .alumni-toolbar {
+      max-width: 1200px;
+      margin: 0 auto 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .alumni-search {
+      flex: 1 1 260px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+    .alumni-search:focus { border-color: var(--navy); }
+    .alumni-select {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .alumni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .alumni-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .alumni-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(11, 37, 69, 0.12);
+    }
+    .alumni-photo-wrap {
+      position: relative;
+      height: 220px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      overflow: hidden;
+    }
+    .alumni-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .batch-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .alumni-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .alumni-body h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 4px; }
+    .alumni-role { color: var(--gold-dark); font-weight: 600; font-size: 0.86rem; margin-bottom: 10px; }
+    .alumni-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+    .alumni-short { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; flex: 1; }
+    .view-profile-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="jnv-logo.jpg" alt="JNV Hailakandi Logo">
+        <div class="brand-text">
+          <h2>JNV Hailakandi</h2>
+          <span>Navodaya Vidyalaya Samiti • Est. 1997</span>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="alumni.html" class="active">Alumni</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="shorts.html">Shorts</a></li>
+        <li><a href="videos.html" class="stream-btn">&#9654; JNV Stream</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-banner">
+    <h1>JNV Hailakandi Alumni</h1>
+    <p>Celebrating the journeys, achievements, and timeless campus memories of our Navodayans across the world.</p>
+  </section>
+
+  <section class="section">
+    <div class="alumni-toolbar">
+      <input type="text" id="alumni-search" class="alumni-search" placeholder="Search by name, profession, city, or batch...">
+      <select id="batch-filter" class="alumni-select">
+        <option value="all">All Batches</option>
+      </select>
+      <select id="house-filter" class="alumni-select">
+        <option value="all">All Houses</option>
+        <option value="Aravali">Aravali House</option>
+        <option value="Nilgiri">Nilgiri House</option>
+        <option value="Shivalik">Shivalik House</option>
+        <option value="Udaygiri">Udaygiri House</option>
+      </select>
+    </div>
+
+    <div id="alumni-grid" class="alumni-grid"></div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>JNV Hailakandi</h4>
+        <p style="font-size:0.88rem;">Jawahar Navodaya Vidyalaya, Monacherra, Hailakandi, Assam.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="alumni.html">Alumni Directory</a></li>
+          <li><a href="videos.html">JNV Stream (Videos)</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Our School</h4>
+        <div class="social-links">
+          <a href="https://www.youtube.com/@ourjnvhailakandi" target="_blank" rel="noopener noreferrer" class="social-pill">YouTube</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Jawahar Navodaya Vidyalaya, Hailakandi.</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="alumni-data.js"></script>
+  <script>
+    const grid = document.getElementById('alumni-grid');
+    const searchInput = document.getElementById('alumni-search');
+    const batchSelect = document.getElementById('batch-filter');
+    const houseSelect = document.getElementById('house-filter');
+
+    // Populate unique batches automatically
+    const batches = [...new Set(ALUMNI_DATA.map(a => a.batch))].sort((a, b) => b - a);
+    batches.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b;
+      opt.textContent = `Batch of ${b}`;
+      batchSelect.appendChild(opt);
+    });
+
+    function renderAlumni() {
+      const q = searchInput.value.trim().toLowerCase();
+      const batch = batchSelect.value;
+      const house = houseSelect.value;
+
+      const filtered = ALUMNI_DATA.filter(a => {
+        const matchBatch = batch === 'all' || a.batch === batch;
+        const matchHouse = house === 'all' || a.house === house;
+        const hay = `${a.name} ${a.batch} ${a.house} ${a.currentRole} ${a.organization} ${a.location} ${a.shortBio}`.toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        return matchBatch && matchHouse && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No alumni matched your search. Try clearing the filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <a href="alumni-profile.html?id=${encodeURIComponent(a.id)}" class="alumni-card">
+          <div class="alumni-photo-wrap">
+            <img src="${a.photo}" alt="${a.name}" loading="lazy">
+            <span class="batch-badge">Batch ${a.batch}</span>
+          </div>
+          <div class="alumni-body">
+            <h3>${a.name}</h3>
+            <div class="alumni-role">${a.currentRole} • ${a.organization}</div>
+            <div class="alumni-meta">${a.house} House • ${a.location}</div>
+            <p class="alumni-short">${a.shortBio}</p>
+            <span class="view-profile-link">Read Full Biography & Memories &rarr;</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', renderAlumni);
+    batchSelect.addEventListener('change', renderAlumni);
+    houseSelect.addEventListener('change', renderAlumni);
+
+    renderAlumni();
+  </script>
+</body>
+</html>
